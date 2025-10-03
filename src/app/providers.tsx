@@ -19,7 +19,6 @@ export function Providers(props: PropsWithChildren) {
         <ThemeProvider
           enableSystem
           attribute="class"
-          forcedTheme="dark"
           enableColorScheme
           storageKey="app.theme"
         >

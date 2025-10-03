@@ -56,7 +56,11 @@ export function DashboardSidebarLogout() {
 
           <AlertDialogFooter>
             <AlertDialogCancel>Batalkan</AlertDialogCancel>
-            <AlertDialogAction onClick={onClick}>Ya, Logout</AlertDialogAction>
+            <Button variant="destructive" asChild>
+              <AlertDialogAction onClick={onClick}>
+                Ya, Logout
+              </AlertDialogAction>
+            </Button>
           </AlertDialogFooter>
         </AlertDialogHeader>
       </AlertDialogContent>

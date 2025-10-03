@@ -58,7 +58,7 @@ export function ComplaintList(props: ComplaintListProps) {
   }
 
   return (
-    <ScrollArea className="h-[calc(100vh-12rem)]">
+    <ScrollArea className="h-[calc(100vh-12rem)] xl:h-[40rem]">
       <div className="pt-4">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr)))] gap-3">
           {complaints.map((complaint) => (
@@ -76,7 +76,10 @@ export function ComplaintList(props: ComplaintListProps) {
             onClick={onFetchNextPage}
             disabled={disableLoadMore}
           >
-            <ChevronsDown className="size-4" /> {loadMoreLabel}
+            {complaintsQuery.hasNextPage ? (
+              <ChevronsDown className="size-4" />
+            ) : null}{" "}
+            {loadMoreLabel}
           </Button>
         </div>
       </div>

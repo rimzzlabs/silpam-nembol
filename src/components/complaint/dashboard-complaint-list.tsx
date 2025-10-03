@@ -15,7 +15,6 @@ import type { Tables } from "@/modules/supabase/types";
 import { useComplaints } from "@/modules/complaint/hooks";
 import { parseComplaints } from "@/modules/complaint/utils";
 import { DashboardComplaintListItem } from "./dashboard-complaint-list-item";
-import { ScrollArea } from "../ui/scroll-area";
 
 type DashboardComplaintListProps = {
   userId?: string;
@@ -55,22 +54,18 @@ export function DashboardComplaintList(props: DashboardComplaintListProps) {
       </CardHeader>
 
       <CardContent>
-        <ScrollArea className="h-[26rem]">
-          <div>
-            {complaints.length < 1 && (
-              <div className="h-96 grid place-items-center">
-                <p className="text-sm font-semibold text-center">
-                  {props.emptyMessage}
-                </p>
-              </div>
-            )}
-
-            {complaints.length > 0 &&
-              complaints.map((complaint) => (
-                <DashboardComplaintListItem {...complaint} key={complaint.id} />
-              ))}
+        {complaints.length < 1 && (
+          <div className="h-96 grid place-items-center">
+            <p className="text-sm font-semibold text-center">
+              {props.emptyMessage}
+            </p>
           </div>
-        </ScrollArea>
+        )}
+
+        {complaints.length > 0 &&
+          complaints.map((complaint) => (
+            <DashboardComplaintListItem {...complaint} key={complaint.id} />
+          ))}
       </CardContent>
     </Card>
   );
