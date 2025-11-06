@@ -1,6 +1,6 @@
 # SILPAM Desa Nembol
 
-## Sistem Informasi Layanan Pengaduan Desa Nembol
+## Sistem Informasi Layanan Pengaduan Masyarakat Desa Nembol
 
 A modern web application for managing community complaints in Nembol Village, built with Next.js, TypeScript, and Supabase.
 
